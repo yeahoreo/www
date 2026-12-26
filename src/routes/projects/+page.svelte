@@ -45,6 +45,11 @@
 		padding: 0 var(--gutter-wide) 5rem;
 	}
 
+	/* the orbit view uses the full height of the window, so no extra space under it */
+	.gallery:not(.show-list) {
+		padding-bottom: 0;
+	}
+
 	.top {
 		display: flex;
 		align-items: baseline;

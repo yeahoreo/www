@@ -161,7 +161,9 @@
 
 	const v = $derived(Math.min(W, H) / 100);
 	const narrow = $derived(W > 0 && W < 640); // phones
-	const reach = $derived(Math.max(120, Math.min(W / 2 - (narrow ? 38 : 70), (H / 2 - 56) / RATIO)));
+	// sized so the outermost of four orbits sits fully on screen, both ways; more projects
+	// make the system (K) larger than that, to be drifted through
+	const reach = $derived(Math.max(120, Math.min((W / 2 - (narrow ? 24 : 90)) / 1.15, (H / 2 - 40) / (RATIO * 1.15))));
 	const cx = $derived(lerp(narrow ? W * 0.7 : W - 24 * v, W / 2, e) + cam.x * e);
 	const cy = $derived(lerp(narrow ? H * 0.17 : H / 2, H / 2, e) + cam.y * e);
 	const amb = $derived(narrow ? 0.6 : 1);
@@ -1040,7 +1042,8 @@
 	.scene {
 		position: relative;
 		width: 100%;
-		height: clamp(30rem, calc(100vh - 13rem), 46rem);
+		height: max(30rem, calc(100vh - var(--orbit-top, 11.5rem)));
+		height: max(30rem, calc(100dvh - var(--orbit-top, 11.5rem)));
 		overflow: clip;
 		pointer-events: none;
 	}

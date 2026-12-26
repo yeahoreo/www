@@ -357,7 +357,9 @@
 				ctx.save();
 				ctx.translate(mcx - ox * 4 + Math.max(-60, Math.min(60, sky.camX * 0.03)), mcy - oy * 4 + Math.max(-60, Math.min(60, sky.camY * 0.03)));
 				ctx.scale(s, s);
-				ctx.globalAlpha = (1 - 0.68 * z) * (1 - 0.85 * sky.galA); // quieter once the orbits need to be read
+				// pages with text to read get a much fainter nebula; the open system stays as it was
+				const reading = 0.32 + 0.68 * Math.min(1, z / 0.9);
+				ctx.globalAlpha = (1 - 0.68 * z) * (1 - 0.85 * sky.galA) * reading; // quieter once the orbits need to be read
 				ctx.drawImage(neb, -neb.width / dpr / 2, -neb.height / dpr / 2, neb.width / dpr, neb.height / dpr);
 				ctx.globalAlpha = 1;
 				ctx.restore();
